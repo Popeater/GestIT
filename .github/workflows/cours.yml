@@ -1,0 +1,33 @@
+name: Mise à jour automatique des cours de bourse
+
+on:
+  schedule:
+    - cron: '5 18 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mise-a-jour:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Récupérer les cours Euronext Paris
+        run: node scripts/maj-cours.mjs
+      - name: Enregistrer le fichier de cours
+        run: |
+          if git diff --quiet -- data/cours.json; then
+            echo "Aucun changement de cours."
+            exit 0
+          fi
+          git config user.name "gestit-bot"
+          git config user.email "gestit-bot@users.noreply.github.com"
+          git add data/cours.json
+          git commit -m "Cours de bourse automatiques"
+          git push

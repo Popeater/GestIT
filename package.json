@@ -1,0 +1,11 @@
+{
+  "name": "gestit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GestIT - application personnelle de gestion d'argent (PWA locale, installable iPhone et Android)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "icons": "node scripts/generate-icons.mjs"
+  }
+}
